@@ -52,7 +52,7 @@ def scraper():
 
     post_data = PostRequestJson(url=url, custom_headers=headers, data_raw=payload)
     job_list = []
-    for job in post_data["results"]:
+    for job in post_data.get("results", []):
         
         # get jobs items from response
         job_list.append(Item(
