@@ -30,12 +30,11 @@ def scraper():
     for jobs in json_data:
         for job in jobs['postings']:
             # find location from text and location from job['categories']['allLocations']
-            if 'Timisoara' in job['descriptionPlain']:
-                find_Timisoara = 'Timisoara' 
+            find_Timisoara = 'Timisoara' if 'Timisoara' in job['descriptionPlain'] else None
             # location list
             location=job['categories']['allLocations']
             # add timisoara to list if is on the text but not in the list
-            if 'Timisoara' not in location:
+            if find_Timisoara and find_Timisoara not in location:
                 location.append(find_Timisoara)
             #extract county for city
             county = ["Iasi" if city=="Iasi" else get_county_json(city)[0] for city in location]
